@@ -543,63 +543,166 @@ canvas {
 
 /* Responsive */
 @media (max-width: 600px) {
-  .game-container {
-    gap: 12px;
-    padding: 12px;
+  html, body {
+    height: 100dvh;
   }
 
+  body {
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+  }
+
+  .game-container {
+    gap: 8px;
+    padding: 10px 8px;
+    height: 100dvh;
+    height: -webkit-fill-available;
+    justify-content: center;
+  }
+
+  /* Keep header in a single compact row */
   .game-header {
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    gap: 8px;
+    max-width: 100%;
   }
 
   .game-title {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .stats-bar {
+    gap: 6px;
   }
 
   .stat-card {
-    padding: 6px 10px;
-    min-width: 60px;
+    padding: 4px 8px;
+    min-width: 52px;
+    border-radius: 8px;
+    gap: 0;
+  }
+
+  .stat-label {
+    font-size: 0.5rem;
   }
 
   .stat-value {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
   }
 
-  .mobile-controls {
-    display: grid;
-  }
-
-  .overlay-title {
-    font-size: 1.5rem;
-  }
-
-  .final-stats {
-    gap: 10px;
-  }
-
-  .final-stat {
-    padding: 10px 14px;
-    min-width: 72px;
-  }
-
-  .final-stat-value {
-    font-size: 1.3rem;
-  }
-}
-
-@media (max-width: 400px) {
+  /* Board */
   .game-board-wrapper {
     border-radius: 14px;
+    padding: 2px;
   }
 
   .game-board-inner {
-    padding: 8px;
+    padding: 6px;
     border-radius: 12px;
   }
 
   canvas {
     border-radius: 6px;
+  }
+
+  /* Overlays scale down */
+  .overlay-icon {
+    font-size: 2.5rem;
+  }
+
+  .overlay-title {
+    font-size: 1.4rem;
+  }
+
+  .overlay-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .overlay-content {
+    gap: 12px;
+  }
+
+  .final-stats {
+    gap: 8px;
+  }
+
+  .final-stat {
+    padding: 8px 12px;
+    min-width: 64px;
+    border-radius: 10px;
+  }
+
+  .final-stat-value {
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    padding: 10px 28px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  /* Hide keyboard hints on mobile */
+  .key-hint {
+    display: none;
+  }
+
+  /* Show d-pad */
+  .mobile-controls {
+    display: flex;
+    justify-content: center;
+  }
+
+  .d-pad {
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 3px;
+  }
+
+  .d-btn {
+    border-radius: 12px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 380px) {
+  .game-container {
+    padding: 6px 4px;
+    gap: 6px;
+  }
+
+  .game-title {
+    font-size: 0.95rem;
+  }
+
+  .stat-card {
+    padding: 3px 6px;
+    min-width: 44px;
+  }
+
+  .stat-value {
+    font-size: 0.75rem;
+  }
+
+  .game-board-wrapper {
+    border-radius: 10px;
+  }
+
+  .game-board-inner {
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  .d-pad {
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 2px;
+  }
+
+  .d-btn {
+    border-radius: 10px;
+    font-size: 1rem;
   }
 }
 
@@ -612,3 +715,4 @@ canvas {
 .game-container {
   animation: fadeInUp 0.6s ease-out;
 }
+

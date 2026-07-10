@@ -715,18 +715,48 @@
   drawGrid();
   animFrame = requestAnimationFrame(gameLoop);
 
-  // Responsive scaling
+  // Responsive scaling — measure actual available space
   function handleResize() {
-    const maxWidth = window.innerWidth - 40;
-    const maxHeight = window.innerHeight - 220;
-    const scale = Math.min(1, maxWidth / CANVAS_SIZE, maxHeight / CANVAS_SIZE);
+    const isMobile = window.innerWidth <= 600;
+    const viewW = window.innerWidth;
+    const viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
-    canvas.style.width = (CANVAS_SIZE * scale) + 'px';
-    canvas.style.height = (CANVAS_SIZE * scale) + 'px';
-    pCanvas.style.width = (CANVAS_SIZE * scale) + 'px';
-    pCanvas.style.height = (CANVAS_SIZE * scale) + 'px';
+    // Measure actual heights of non-canvas elements
+    const header = document.querySelector('.game-header');
+    const controls = document.getElementById('mobile-controls');
+    const container = document.querySelector('.game-container');
+
+    const containerStyle = getComputedStyle(container);
+    const containerPadY = parseFloat(containerStyle.paddingTop) + parseFloat(containerStyle.paddingBottom);
+    const containerGap = parseFloat(containerStyle.gap) || 8;
+
+    const headerH = header ? header.offsetHeight : 0;
+    const controlsH = (isMobile && controls) ? controls.offsetHeight : 0;
+
+    // Wrapper has padding (border glow) + inner has padding
+    const wrapperPad = isMobile ? 2 * 2 : 3 * 2;  // padding both sides
+    const innerPad = isMobile ? 6 * 2 : 12 * 2;
+    const extraChrome = wrapperPad + innerPad;
+
+    const usedH = headerH + controlsH + containerPadY + containerGap * (isMobile ? 2 : 1) + extraChrome;
+    const availH = viewH - usedH - 10; // 10px safety margin
+    const availW = viewW - (isMobile ? 20 : 50) - extraChrome;
+
+    const scale = Math.min(1, availW / CANVAS_SIZE, availH / CANVAS_SIZE);
+
+    const displaySize = Math.floor(CANVAS_SIZE * scale);
+    canvas.style.width = displaySize + 'px';
+    canvas.style.height = displaySize + 'px';
+    pCanvas.style.width = displaySize + 'px';
+    pCanvas.style.height = displaySize + 'px';
   }
 
   window.addEventListener('resize', handleResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', handleResize);
+  }
+  // Run after fonts load so header height is correct
   handleResize();
+  document.fonts?.ready?.then(handleResize);
 })();
+
