@@ -65,6 +65,7 @@
 
   const startBtn = document.getElementById('start-btn');
   const restartBtn = document.getElementById('restart-btn');
+  const pauseBtn = document.getElementById('pause-btn');
 
   const finalScore = document.getElementById('final-score');
   const finalLevel = document.getElementById('final-level');
@@ -684,6 +685,7 @@
     gameState = 'PLAYING';
     startOverlay.classList.remove('active');
     gameoverOverlay.classList.remove('active');
+    pauseBtn.textContent = '⏸';
     lastTick = performance.now();
   }
 
@@ -691,22 +693,32 @@
     initGame();
     gameState = 'PLAYING';
     gameoverOverlay.classList.remove('active');
+    pauseBtn.textContent = '⏸';
     lastTick = performance.now();
   }
 
   function pauseGame() {
     gameState = 'PAUSED';
     pauseIndicator.classList.add('active');
+    pauseBtn.textContent = '▶';
   }
 
   function resumeGame() {
     gameState = 'PLAYING';
     pauseIndicator.classList.remove('active');
+    pauseBtn.textContent = '⏸';
     lastTick = performance.now();
   }
 
   startBtn.addEventListener('click', startGame);
   restartBtn.addEventListener('click', restartGame);
+
+  // Pause button (mobile)
+  // Pause button (mobile)
+  pauseBtn.addEventListener('click', () => {
+    if (gameState === 'PLAYING') pauseGame();
+    else if (gameState === 'PAUSED') resumeGame();
+  });
 
   // ─── Initialize ──────────────────────────────────────────────
   setupCanvas();
