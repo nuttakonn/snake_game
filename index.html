@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Snake Game — Neon Arcade</title>
+  <meta name="description" content="A premium, visually stunning Snake game with smooth animations, increasing difficulty, and score tracking. Play with arrow keys or touch controls.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="game-container">
+    <!-- Header with stats -->
+    <div class="game-header">
+      <div class="game-title"><span class="emoji">🐍</span> SNAKE</div>
+      <div class="stats-bar">
+        <div class="stat-card score" id="score-card">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score-display">0</span>
+        </div>
+        <div class="stat-card level">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="level-display">1</span>
+        </div>
+        <div class="stat-card high">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="high-score-display">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game board -->
+    <div class="game-board-wrapper">
+      <div class="game-board-inner">
+        <canvas id="game-canvas"></canvas>
+        <canvas id="particles-canvas"></canvas>
+
+        <!-- Pause indicator -->
+        <div class="pause-indicator" id="pause-indicator">
+          <div class="pause-icon">⏸</div>
+          <div class="pause-text">Paused</div>
+        </div>
+
+        <!-- Level up notification -->
+        <div class="level-up-notification" id="level-up-notification">
+          <div class="level-up-text" id="level-up-text">Level 2!</div>
+          <div class="level-up-sub">Speed increased</div>
+        </div>
+
+        <!-- Start screen overlay -->
+        <div class="overlay active" id="start-overlay">
+          <div class="overlay-content">
+            <div class="overlay-icon">🐍</div>
+            <div class="overlay-title">Snake</div>
+            <div class="overlay-subtitle">Use arrow keys to guide the snake.<br>Eat food to grow and score points!</div>
+            <button class="btn btn-primary" id="start-btn">Start Game</button>
+            <div class="key-hint">
+              <span class="key">Space</span> to start
+            </div>
+          </div>
+        </div>
+
+        <!-- Game over overlay -->
+        <div class="overlay" id="gameover-overlay">
+          <div class="overlay-content">
+            <div class="overlay-icon">💀</div>
+            <div class="overlay-title game-over-title">Game Over</div>
+            <div class="final-stats">
+              <div class="final-stat">
+                <div class="final-stat-label">Score</div>
+                <div class="final-stat-value score-val" id="final-score">0</div>
+              </div>
+              <div class="final-stat">
+                <div class="final-stat-label">Level</div>
+                <div class="final-stat-value level-val" id="final-level">1</div>
+              </div>
+              <div class="final-stat">
+                <div class="final-stat-label">Length</div>
+                <div class="final-stat-value length-val" id="final-length">3</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="restart-btn">Play Again</button>
+            <div class="key-hint">
+              <span class="key">Space</span> to restart
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="d-pad">
+        <div class="d-btn empty"></div>
+        <div class="d-btn" id="btn-up">▲</div>
+        <div class="d-btn empty"></div>
+        <div class="d-btn" id="btn-left">◀</div>
+        <div class="d-btn empty"></div>
+        <div class="d-btn" id="btn-right">▶</div>
+        <div class="d-btn empty"></div>
+        <div class="d-btn" id="btn-down">▼</div>
+        <div class="d-btn empty"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
